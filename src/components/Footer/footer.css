@@ -1,0 +1,46 @@
+.rodape {
+  padding-block: 4rem 3rem;
+  background: var(--tinta);
+  color: #ccd3ee;
+  overflow: clip;
+}
+
+.rodape__marca {
+  margin-bottom: 2.5rem;
+  color: #fff;
+  perspective: 60rem;
+  font-size: clamp(4rem, 20.5vw, 19rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+}
+
+.rodape__marca p {
+  width: fit-content;
+  margin: 0;
+}
+
+.rodape a {
+  color: #fff;
+  text-underline-offset: 0.25em;
+}
+
+.rodape summary {
+  width: fit-content;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rodape :focus-visible {
+  outline-color: var(--linha);
+  box-shadow: none;
+}
+
+.rodape__fotos {
+  margin-top: 1rem;
+  padding-left: 1.1rem;
+  font-size: 0.9375rem;
+  columns: 2 16rem;
+}

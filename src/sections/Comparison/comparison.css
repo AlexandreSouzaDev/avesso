@@ -1,0 +1,66 @@
+.comparacao {
+  width: 100%;
+  margin-top: 3rem;
+  table-layout: fixed;
+  font-size: clamp(0.9375rem, 1.7vw, 1.375rem);
+  line-height: 1.3;
+}
+
+.comparacao tr > :first-child {
+  width: 22%;
+  padding-left: 0;
+}
+
+.comparacao :is(th, td) {
+  padding: clamp(0.875rem, 2vw, 1.75rem);
+  vertical-align: top;
+  hyphens: auto;
+}
+
+.comparacao tbody th {
+  font-weight: 600;
+}
+
+.comparacao thead th {
+  padding-block: clamp(1.25rem, 2.6vw, 2.25rem);
+  font-size: clamp(1.0625rem, 2.9vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.comparacao abbr {
+  margin-left: 0.15em;
+  font-weight: 450;
+  text-decoration: none;
+}
+
+.comparacao tr > :nth-child(2) {
+  background: var(--indigo);
+  color: #fff;
+}
+
+/* A costura entre as duas colunas. */
+.comparacao tr > :nth-child(3) {
+  position: relative;
+  background: var(--avesso);
+  color: var(--indigo-escuro);
+}
+
+.comparacao tr > :nth-child(3)::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: -0.09375rem;
+  width: 0.1875rem;
+  background: repeating-linear-gradient(
+    var(--linha) 0 0.875rem,
+    transparent 0.875rem 1.375rem
+  );
+}
+
+@media (max-width: 767.98px) {
+  .comparacao tr > :first-child {
+    width: 25%;
+    padding-right: 0.5rem;
+  }
+}

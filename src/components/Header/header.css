@@ -1,0 +1,54 @@
+.topo {
+  background: #fff;
+}
+
+.topo .navbar {
+  --bs-navbar-padding-y: 0;
+  --bs-navbar-color: var(--tinta);
+  --bs-navbar-hover-color: var(--indigo);
+  --bs-navbar-toggler-border-color: transparent;
+  min-height: var(--altura-topo);
+}
+
+.topo .nav-link {
+  font-weight: 550;
+  background: var(--pontos) left bottom 0.35rem / 0 0.1875rem no-repeat;
+  transition: background-size 0.35s steps(5);
+}
+
+.topo .nav-link:hover,
+.topo .nav-link:focus-visible {
+  background-size: 100% 0.1875rem;
+}
+
+.topo__contato {
+  --bs-btn-padding-y: 0.55rem;
+  --bs-btn-padding-x: 1.125rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--tinta);
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 991.98px) {
+  .topo .navbar-collapse {
+    padding-bottom: 1.5rem;
+  }
+
+  .topo .nav-link {
+    padding-block: 0.75rem;
+    font-size: 1.25rem;
+    background-image: none;
+  }
+
+  .topo__contato {
+    margin-top: 0.75rem;
+  }
+}

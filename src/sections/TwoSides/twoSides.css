@@ -1,0 +1,108 @@
+.virada {
+  position: relative;
+}
+
+.virada__cena {
+  aspect-ratio: 4 / 5;
+  perspective: 90rem;
+}
+
+.virada__folha {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.5, 0, 0.15, 1);
+}
+
+.virada:hover .virada__folha {
+  transform: rotateY(-9deg);
+}
+
+.virada__cena--avesso .virada__folha,
+.virada:hover .virada__cena--avesso .virada__folha {
+  transform: rotateY(-180deg);
+}
+
+.virada__frente,
+.virada__verso {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.virada__frente img {
+  width: 100%;
+  height: 100%;
+  background: var(--avesso);
+  object-fit: cover;
+}
+
+.virada__verso {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.5rem, 2.4vw, 2.25rem);
+  background: var(--sarja-avesso), var(--avesso);
+  color: var(--indigo-escuro);
+  transform: rotateY(180deg);
+}
+
+.virada__verso::before {
+  content: '';
+  position: absolute;
+  inset: 0.75rem;
+  border: 0.1875rem dashed var(--linha-escura);
+  pointer-events: none;
+}
+
+.virada__verso p {
+  margin: 0;
+}
+
+.virada__verso p:first-child {
+  margin-bottom: auto;
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.virada__titulo {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.5rem;
+}
+
+.virada__interface {
+  margin-bottom: 0.75rem;
+  color: var(--tinta-suave);
+}
+
+.virada__acao {
+  padding: 0.35rem 0;
+  border: 0;
+  background: var(--pontos) left bottom / 100% 0.1875rem no-repeat;
+  color: var(--indigo);
+  font-weight: 650;
+}
+
+.virada__acao:hover {
+  color: var(--indigo-escuro);
+}
+
+/* A foto inteira também vira o cartão. */
+.virada__acao::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .col-md-4:nth-child(2) > .virada {
+    margin-top: 4rem;
+  }
+
+  .col-md-4:nth-child(3) > .virada {
+    margin-top: 8rem;
+  }
+}

@@ -1,0 +1,163 @@
+/* Tudo em em: a tela inteira cresce junto com a altura disponível. */
+.feira {
+  position: relative;
+  display: grid;
+  grid-area: auto;
+  grid-template-rows: auto 7.6em 1fr auto;
+  gap: 0.8em;
+  justify-self: center;
+  width: 20em;
+  height: 41em;
+  padding: 1.5em 1em 1.1em;
+  border-radius: 2.4em;
+  font-size: calc(var(--tela-altura) / 41);
+  line-height: 1.25;
+}
+
+.feira p {
+  margin: 0;
+}
+
+.feira--frente {
+  background: #fff;
+  color: var(--tinta);
+}
+
+.feira--avesso {
+  background: #eef2ff;
+  outline: 0.14em dashed var(--indigo);
+  outline-offset: -0.14em;
+}
+
+.feira__topo {
+  position: relative;
+  padding-inline: 0.3em;
+}
+
+.feira__titulo {
+  font-size: 1.65em;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.feira__horario {
+  font-size: 1em;
+  color: var(--tinta-suave);
+}
+
+.feira__banner {
+  width: 100%;
+  height: 100%;
+  border-radius: 1em;
+  background-color: var(--avesso);
+  object-fit: cover;
+}
+
+.feira__produtos {
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  gap: 0.9em 0.8em;
+  min-height: 0;
+}
+
+.feira__produto {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  min-height: 0;
+}
+
+.feira__produto > :first-child {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin-bottom: 0.4em;
+  border-radius: 0.8em;
+  background-color: var(--avesso);
+  object-fit: cover;
+}
+
+.feira__nome {
+  margin-top: 0.4em !important;
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+.feira__preco {
+  font-size: 0.92em;
+  color: var(--tinta-suave);
+}
+
+.feira__sacola {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 3.4em;
+  padding: 0 1.2em;
+  align-items: center;
+  border-radius: 1.3em;
+  background: var(--linha);
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+.feira--avesso .feira__sacola {
+  border: 0.14em dashed var(--indigo);
+  background: none;
+}
+
+.feira--avesso .feira__vazio {
+  border: 0.14em solid var(--avesso-escuro);
+  background:
+    linear-gradient(
+      to top right,
+      transparent calc(50% - 0.07em),
+      var(--avesso-escuro) calc(50% - 0.07em) calc(50% + 0.07em),
+      transparent calc(50% + 0.07em)
+    ),
+    linear-gradient(
+      to bottom right,
+      transparent calc(50% - 0.07em),
+      var(--avesso-escuro) calc(50% - 0.07em) calc(50% + 0.07em),
+      transparent calc(50% + 0.07em)
+    );
+}
+
+/* Texto vira traço, com a mesma altura de linha da frente. */
+.feira__traco {
+  height: 1.25em;
+  background: linear-gradient(var(--avesso-escuro) 0 0) left center / 88% 0.55em no-repeat;
+}
+
+.feira__horario.feira__traco,
+.feira__preco.feira__traco {
+  background-size: 70% 0.5em;
+}
+
+.feira__marca {
+  position: absolute;
+  top: 50%;
+  right: 0.5em;
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: #fff;
+  font-size: 1em;
+  font-weight: 700;
+  translate: 0 -50%;
+}
+
+.feira__produto .feira__marca {
+  top: auto;
+  bottom: 0.2em;
+  translate: none;
+}
+
+@media (min-width: 992px) {
+  .feira {
+    grid-area: tela;
+  }
+}

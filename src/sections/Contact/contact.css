@@ -1,0 +1,100 @@
+.contato {
+  display: grid;
+  background: var(--sarja-avesso), var(--avesso);
+}
+
+.contato__foto {
+  position: relative;
+  height: 16rem;
+}
+
+.contato__foto img {
+  width: 100%;
+  height: 100%;
+  background: var(--indigo);
+  object-fit: cover;
+}
+
+.contato__conteudo {
+  padding: 4rem 0.75rem 5rem;
+}
+
+.contato__formulario {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 34rem;
+  margin-top: 2.5rem;
+}
+
+.contato .form-label {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.contato :is(.form-control, .form-select) {
+  padding: 0.75rem 1rem;
+  border: 1px solid #6a7198;
+  color: var(--tinta);
+}
+
+.contato :is(.form-control, .form-select):focus {
+  border-color: var(--indigo);
+  outline: 0;
+  box-shadow: 0 0 0 0.1875rem var(--indigo);
+}
+
+.contato .is-invalid {
+  border-color: var(--erro);
+}
+
+.contato__erro {
+  margin: 0.4rem 0 0;
+  color: var(--erro);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.contato__formulario .btn {
+  justify-self: start;
+}
+
+.contato__aviso {
+  margin: 0;
+  font-weight: 600;
+}
+
+.contato__aviso:empty {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .contato {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .contato__foto {
+    height: auto;
+  }
+
+  .contato__foto img {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* A mesma costura da abertura, agora fechando a página. */
+  .contato__foto::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    right: 0.6rem;
+    width: 0.1875rem;
+    background: repeating-linear-gradient(
+      var(--linha) 0 0.875rem,
+      transparent 0.875rem 1.375rem
+    );
+  }
+
+  .contato__conteudo {
+    padding: var(--respiro) clamp(3rem, 8vw, 8rem);
+  }
+}

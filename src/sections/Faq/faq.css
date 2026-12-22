@@ -1,0 +1,52 @@
+.duvidas {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-btn-color: var(--tinta);
+  --bs-accordion-active-color: var(--indigo);
+  --bs-accordion-border-color: var(--avesso-escuro);
+  --bs-accordion-btn-padding-x: 0;
+  --bs-accordion-btn-padding-y: 1.5rem;
+  --bs-accordion-body-padding-x: 0;
+  --bs-accordion-body-padding-y: 0;
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 3px #fff;
+}
+
+.duvidas .accordion-button {
+  gap: 1.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.duvidas .accordion-button:not(.collapsed) {
+  box-shadow: none;
+}
+
+/* No lugar da seta, um ponto em cruz que se desfaz ao abrir. */
+.duvidas .accordion-button::after {
+  width: 1.5rem;
+  height: 1.5rem;
+  background:
+    linear-gradient(var(--linha-escura) 0 0) center / 100% 0.1875rem no-repeat,
+    linear-gradient(var(--linha-escura) 0 0) center / 0.1875rem 100% no-repeat;
+  transform: none;
+  transition:
+    background-size 0.3s,
+    transform 0.4s var(--saida);
+}
+
+.duvidas .accordion-button:not(.collapsed)::after {
+  background-size:
+    100% 0.1875rem,
+    0.1875rem 0;
+  transform: rotate(180deg);
+}
+
+.duvidas .accordion-body {
+  max-width: 38rem;
+  margin: 0;
+  padding-bottom: 1.75rem;
+  color: var(--tinta-suave);
+}

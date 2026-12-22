@@ -1,0 +1,266 @@
+.abertura {
+  --botao: 4.75rem;
+  --respiro-fim: 3rem;
+  --tela-altura: clamp(29rem, 100svh - 19rem, 40rem);
+  /* Centro do botão do range: ele nunca passa da borda, então a costura também não. */
+  --x: calc(var(--botao) / 2 + var(--costura) * (100% - var(--botao)));
+  position: relative;
+  overflow: clip;
+}
+
+.abertura__face {
+  position: relative;
+}
+
+.abertura__face--frente {
+  background: var(--sarja), var(--indigo);
+  color: #fff;
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+
+.abertura__face--avesso {
+  position: absolute;
+  inset: 0;
+  background: var(--sarja-avesso), var(--avesso);
+  color: var(--indigo-escuro);
+  clip-path: inset(0 0 0 var(--x));
+}
+
+.abertura__controles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.abertura__controles .btn {
+  pointer-events: auto;
+}
+
+/* Os botões ficam por cima da linha costurada. */
+.abertura__controles .abertura__grade {
+  position: relative;
+}
+
+.abertura__grade {
+  display: grid;
+  row-gap: 1.75rem;
+  padding-top: 2rem;
+  padding-bottom: var(--respiro-fim);
+}
+
+/* As palavras disputam espaço: a largura das letras segue a costura. */
+.abertura__titulo {
+  margin: 0;
+  font-size: 14.2vw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  white-space: nowrap;
+}
+
+.abertura__palavra--interface {
+  font-stretch: calc(62% + 63% * var(--costura));
+}
+
+.abertura__palavra--experiencia {
+  display: block;
+  font-stretch: calc(125% - 63% * var(--costura));
+}
+
+.abertura__guia {
+  max-width: 24rem;
+  margin: 0;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.abertura__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.abertura__notas {
+  display: none;
+}
+
+/* No celular os pontos começam na tela da feira, para não passar por cima do texto. */
+.abertura__linha {
+  position: absolute;
+  bottom: 0;
+  left: var(--x);
+  height: calc(var(--tela-altura) + var(--respiro-fim) + 0.75rem);
+  width: 1.25rem;
+  margin-left: -0.625rem;
+  background:
+    repeating-linear-gradient(var(--linha) 0 0.875rem, transparent 0.875rem 1.375rem)
+      left / 0.1875rem 100% no-repeat,
+    repeating-linear-gradient(var(--indigo) 0 0.875rem, transparent 0.875rem 1.375rem)
+      right / 0.1875rem 100% no-repeat;
+}
+
+/* Um botão de roupa: é ele que abre a costura. */
+.abertura__botao {
+  position: absolute;
+  bottom: calc(var(--respiro-fim) + var(--tela-altura) * 0.4);
+  left: 0;
+  width: 100%;
+  height: var(--botao);
+  margin: 0;
+  appearance: none;
+  background: none;
+  touch-action: pan-y;
+}
+
+.abertura__botao::-webkit-slider-runnable-track {
+  height: var(--botao);
+  background: none;
+}
+
+.abertura__botao::-webkit-slider-thumb {
+  width: var(--botao);
+  height: var(--botao);
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: url('./button.svg') center / contain no-repeat;
+  filter: drop-shadow(0 0.35rem 0.5rem rgb(20 26 60 / 35%));
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.abertura__botao::-moz-range-thumb {
+  width: var(--botao);
+  height: var(--botao);
+  border: 0;
+  border-radius: 50%;
+  background: url('./button.svg') center / contain no-repeat;
+  filter: drop-shadow(0 0.35rem 0.5rem rgb(20 26 60 / 35%));
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.abertura__botao:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.abertura__botao:active::-moz-range-thumb {
+  cursor: grabbing;
+}
+
+.abertura__botao:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
+.abertura__botao:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.abertura__botao:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.abertura__etiqueta {
+  position: absolute;
+  bottom: calc(var(--respiro-fim) + var(--tela-altura) * 0.4 - 2.5rem);
+  left: var(--x);
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.25rem;
+  background: var(--tinta);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  translate: -50% 0;
+  transition:
+    opacity 0.25s,
+    translate 0.35s var(--saida);
+}
+
+.abertura__etiqueta--saiu {
+  opacity: 0;
+  translate: -50% -0.75rem;
+}
+
+@media (min-width: 992px) {
+  .abertura__linha {
+    height: 100%;
+  }
+
+  .abertura__grade {
+    grid-template:
+      'titulo titulo titulo' auto
+      'texto tela notas' var(--tela-altura) / 1fr auto 1fr;
+    column-gap: 4rem;
+    row-gap: 2.25rem;
+  }
+
+  .abertura__titulo {
+    grid-area: titulo;
+    /* O recuo encaixa o espaço entre as palavras bem no meio, onde a costura descansa. */
+    padding-left: 0.28em;
+    font-size: min(8.35vw, 7.4rem);
+    text-align: center;
+  }
+
+  .abertura__palavra--experiencia {
+    display: inline;
+  }
+
+  .abertura__texto {
+    grid-area: texto;
+    align-self: center;
+  }
+
+  .abertura__notas {
+    display: block;
+    grid-area: notas;
+    align-self: center;
+    max-width: 21rem;
+  }
+
+  .abertura__guia {
+    font-size: 1.375rem;
+    line-height: 1.4;
+  }
+
+  .abertura__notas-titulo {
+    margin-bottom: 1.25rem;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+
+  .abertura__notas li + li {
+    margin-top: 0.875rem;
+  }
+
+  .abertura__notas-numeradas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: nota;
+  }
+
+  .abertura__notas-numeradas li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    counter-increment: nota;
+  }
+
+  .abertura__notas-numeradas li::before {
+    content: counter(nota);
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--indigo);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+}
